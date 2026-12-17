@@ -37,7 +37,11 @@ public class TelegramBot extends TelegramLongPollingBot{
     }
 
     public String getBotToken(){
-        return "8398683333:AAGgNSPpoz_0NhjnN-zw11O73D8MRvg-T8k";
+        String token = System.getenv("TELEGRAM_BOT_TOKEN");
+        if (token == null || token.isBlank()) {
+            throw new IllegalStateException("Set the TELEGRAM_BOT_TOKEN environment variable before starting the bot.");
+        }
+        return token;
     }
 
 
